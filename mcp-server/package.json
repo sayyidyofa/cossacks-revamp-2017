@@ -1,0 +1,26 @@
+{
+  "name": "cossacks-campaign-mcp-server",
+  "version": "1.0.0",
+  "description": "Bun + TypeScript + bun:ffi Model Context Protocol (MCP) server for authoring Cossacks: Back to War 3D maps (.m3d), C++ scenario DLLs, .rlc lore art, and multi-mission campaigns.",
+  "module": "src/index.ts",
+  "bin": {
+    "cossacks-mcp": "./src/index.ts"
+  },
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "build:ffi": "bun -e 'import { ensureNativeLibraryBuilt } from \"./src/ffi\"; console.log(ensureNativeLibraryBuilt(true));'",
+    "example:mehmed": "bun run examples/generate_mehmed_campaign.ts",
+    "test": "bun test",
+    "typecheck": "bun x tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5.8.0"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "zod": "^4.6.7"
+  }
+}
