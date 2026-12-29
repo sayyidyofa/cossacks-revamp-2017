@@ -1,0 +1,4 @@
+LIBRARY VertexAI.dll
+EXPORTS
+  InitAI
+  ProcessAI
